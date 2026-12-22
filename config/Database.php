@@ -18,13 +18,17 @@ class Database
     ) {
     }
 
+    /** Lee la configuración de las variables de entorno o, si faltan, del archivo .env. */
     public static function desdeEntorno(): self
     {
+        $archivo = dirname(__DIR__) . '/.env';
+        $valores = is_file($archivo) ? (parse_ini_file($archivo, false, INI_SCANNER_RAW) ?: []) : [];
+
         return new self(
-            self::variable('DB_SERVER'),
-            self::variable('DB_NAME'),
-            self::variable('DB_USER'),
-            self::variable('DB_PASSWORD')
+            self::variable('DB_SERVER', $valores),
+            self::variable('DB_NAME', $valores),
+            self::variable('DB_USER', $valores),
+            self::variable('DB_PASSWORD', $valores)
         );
     }
 
@@ -46,11 +50,11 @@ class Database
         return $this->pdo;
     }
 
-    private static function variable(string $nombre): string
+    private static function variable(string $nombre, array $valores): string
     {
-        $valor = getenv($nombre);
-        if ($valor === false || $valor === '') {
-            throw new RuntimeException("Falta la variable de entorno {$nombre}.");
+        $valor = getenv($nombre) ?: ($valores[$nombre] ?? '');
+        if ($valor === '') {
+            throw new RuntimeException("Falta la variable {$nombre} en la configuración.");
         }
 
         return $valor;
