@@ -48,6 +48,46 @@ class ProductoController extends Controller
         $this->redirigir('listar');
     }
 
+    public function editar(): void
+    {
+        $producto = $this->obtenerProducto();
+
+        $this->mostrarFormulario('Editar producto', "actualizar&id={$producto->getId()}", [
+            'nombre' => $producto->getNombre(),
+            'descripcion' => $producto->getDescripcion() ?? '',
+            'precio' => $producto->getPrecio(),
+            'stock' => (string) $producto->getStock(),
+        ]);
+    }
+
+    public function actualizar(): void
+    {
+        $id = $this->obtenerProducto()->getId();
+        $datos = $this->datosEnviados();
+
+        try {
+            $producto = new Producto($datos['nombre'], $datos['precio'], $datos['stock'], $datos['descripcion'], $id);
+        } catch (ValidacionException $e) {
+            $this->mostrarFormulario('Editar producto', "actualizar&id={$id}", $datos, $e->getErrores());
+            return;
+        }
+
+        $this->repositorio->actualizar($producto);
+        $_SESSION['mensaje'] = 'Producto actualizado.';
+        $this->redirigir('listar');
+    }
+
+    /** Busca el producto x id desde la URL. Si no resuelve con éxito -> 404. */
+    private function obtenerProducto(): Producto
+    {
+        $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT, [
+            'options' => ['min_range' => 1, 'max_range' => 2147483647],
+        ]);
+        $producto = is_int($id) ? $this->repositorio->buscar($id) : null;
+
+        return $producto ?? throw new NoEncontradoException('El producto no existe.');
+    }
+
     /** Con errores responde 400 pero conserva lo escrito */
     private function mostrarFormulario(string $titulo, string $accion, array $valores, array $errores = []): void
     {

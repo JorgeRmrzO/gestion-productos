@@ -19,6 +19,7 @@
                     <th scope="col" class="numero">Precio</th>
                     <th scope="col" class="numero">Stock</th>
                     <th scope="col">Fecha de registro</th>
+                    <th scope="col">Acciones</th>
                 </tr>
             </thead>
             <tbody>
@@ -29,6 +30,9 @@
                         <td class="numero">$<?= $e(number_format((float) $producto->getPrecio(), 2)) ?></td>
                         <td class="numero"><?= $e($producto->getStock()) ?></td>
                         <td><?= $e($producto->getFechaRegistro() === null ? '—' : date('d/m/Y H:i', strtotime($producto->getFechaRegistro()))) ?></td>
+                        <td>
+                            <a href="index.php?accion=editar&amp;id=<?= $e($producto->getId()) ?>" aria-label="Editar <?= $e($producto->getNombre()) ?>">Editar</a>
+                        </td>
                     </tr>
                 <?php endforeach; ?>
             </tbody>
