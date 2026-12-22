@@ -33,7 +33,7 @@ class Database
     {
         if ($this->pdo === null) {
             // El certificado de SQL Server en Docker es autofirmado.
-            $dsn = "sqlsrv:Server={$this->servidor};Database={$this->base};TrustServerCertificate=1";
+            $dsn = "sqlsrv:Server={$this->servidor};Database={$this->base};TrustServerCertificate=1;LoginTimeout=5";
 
             $this->pdo = new PDO($dsn, $this->usuario, $this->clave, [
                 PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
