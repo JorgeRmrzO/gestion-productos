@@ -3,6 +3,10 @@
     <a class="boton principal" href="index.php?accion=nuevo">Nuevo producto</a>
 </div>
 
+<?php if ($mensaje !== null): ?>
+    <p class="mensaje" role="status"><?= $e($mensaje) ?></p>
+<?php endif; ?>
+
 <?php if ($productos === []): ?>
     <p class="vacio">No hay productos registrados</p>
 <?php else: ?>

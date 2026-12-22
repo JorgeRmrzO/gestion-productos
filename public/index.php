@@ -18,6 +18,8 @@ try {
 
     $router = new Router();
     $router->agregar('GET', 'listar', $productos->listar(...));
+    $router->agregar('GET', 'nuevo', $productos->nuevo(...));
+    $router->agregar('POST', 'crear', $productos->crear(...));
 
     $accion = (string) (filter_input(INPUT_GET, 'accion') ?? 'listar');
     $router->despachar($_SERVER['REQUEST_METHOD'], $accion);
