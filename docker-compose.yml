@@ -16,6 +16,7 @@ services:
     environment:
       ACCEPT_EULA: "Y"
       MSSQL_SA_PASSWORD: ${DB_PASSWORD}
+      TZ: America/Mazatlan
     ports:
       - "127.0.0.1:1433:1433"
     volumes:
