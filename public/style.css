@@ -62,3 +62,9 @@ tbody tr:last-child td { border-bottom: 0; }
 .campo input[aria-invalid] { border-color: var(--peligro); }
 .error { margin: .35rem 0 0; color: var(--peligro); font-size: .9rem; }
 .acciones { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+.boton.peligro { border-color: var(--peligro); background: var(--peligro); color: #fff; }
+.formulario p { overflow-wrap: anywhere; }
+.enlaces { white-space: nowrap; }
+.enlaces a + a { margin-left: .75rem; }
+.eliminar { color: var(--peligro); }

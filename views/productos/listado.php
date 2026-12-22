@@ -30,8 +30,9 @@
                         <td class="numero">$<?= $e(number_format((float) $producto->getPrecio(), 2)) ?></td>
                         <td class="numero"><?= $e($producto->getStock()) ?></td>
                         <td><?= $e($producto->getFechaRegistro() === null ? '—' : date('d/m/Y H:i', strtotime($producto->getFechaRegistro()))) ?></td>
-                        <td>
+                        <td class="enlaces">
                             <a href="index.php?accion=editar&amp;id=<?= $e($producto->getId()) ?>" aria-label="Editar <?= $e($producto->getNombre()) ?>">Editar</a>
+                            <a class="eliminar" href="index.php?accion=eliminar&amp;id=<?= $e($producto->getId()) ?>" aria-label="Eliminar <?= $e($producto->getNombre()) ?>">Eliminar</a>
                         </td>
                     </tr>
                 <?php endforeach; ?>

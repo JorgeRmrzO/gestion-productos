@@ -22,6 +22,8 @@ try {
     $router->agregar('POST', 'crear', $productos->crear(...));
     $router->agregar('GET', 'editar', $productos->editar(...));
     $router->agregar('POST', 'actualizar', $productos->actualizar(...));
+    $router->agregar('GET', 'eliminar', $productos->confirmarEliminar(...));
+    $router->agregar('POST', 'eliminar', $productos->eliminar(...));
 
     $accion = (string) (filter_input(INPUT_GET, 'accion') ?? 'listar');
     $router->despachar($_SERVER['REQUEST_METHOD'], $accion);

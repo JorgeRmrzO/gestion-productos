@@ -77,6 +77,21 @@ class ProductoController extends Controller
         $this->redirigir('listar');
     }
 
+    public function confirmarEliminar(): void
+    {
+        $this->render('productos/eliminar', [
+            'titulo' => 'Eliminar producto',
+            'producto' => $this->obtenerProducto(),
+        ]);
+    }
+
+    public function eliminar(): void
+    {
+        $this->repositorio->eliminar($this->obtenerProducto()->getId());
+        $_SESSION['mensaje'] = 'Producto eliminado.';
+        $this->redirigir('listar');
+    }
+
     /** Busca el producto x id desde la URL. Si no resuelve con éxito -> 404. */
     private function obtenerProducto(): Producto
     {
